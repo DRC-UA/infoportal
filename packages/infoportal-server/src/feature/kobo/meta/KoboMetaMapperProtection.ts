@@ -18,6 +18,7 @@ import {
   Protection_gbv,
   Protection_groupSession,
   Protection_hhs3,
+  Protection_hhs4,
   Protection_ipaTracker,
   Protection_pss,
   Protection_referral,
@@ -284,6 +285,38 @@ export class KoboMetaMapperProtection {
       personsCount: persons.length,
       project: Array.isArray(projects) ? projects : [projects],
       donor: projects.map((_) => DrcProjectHelper.donorByProject[_]),
+      status: KoboMetaStatus.Committed,
+      lastStatusUpdate: row.date,
+    })
+  }
+
+  static readonly hhs4: MetaMapperInsert<KoboMetaOrigin<Protection_hhs4.T>> = (row) => {
+    const answer = Protection_hhs4.map(row.answers)
+    const persons = KoboXmlMapper.Persons.protection_hhs4(answer)
+
+    if (answer.type_activity !== 'household' || answer.filled_form_before === 'yes' || answer.present_yourself === 'no')
+      return
+
+    return KoboMetaMapper.make({
+      office: match(answer.office)
+        .cases({
+          brv: DrcOffice.Barvinkove,
+          dnk: DrcOffice.Dnipro,
+          hrk: DrcOffice.Kharkiv,
+          nlv: DrcOffice.Mykolaiv,
+          umy: DrcOffice.Sumy,
+        })
+        .default(() => undefined),
+      oblast: OblastIndex.byIso(answer.admin1_main_code)?.name!,
+      raion: UaLocation.Raion.findByIso(answer.admin2_main_code!)?.en,
+      hromada: UaLocation.Hromada.findByIso(answer.admin3_main_code!)?.en,
+      settlement: answer.admin4_name_en,
+      sector: DrcSector.GeneralProtection,
+      activity: DrcProgram.ProtectionMonitoring,
+      persons,
+      personsCount: persons.length,
+      project: [],
+      donor: [],
       status: KoboMetaStatus.Committed,
       lastStatusUpdate: row.date,
     })
