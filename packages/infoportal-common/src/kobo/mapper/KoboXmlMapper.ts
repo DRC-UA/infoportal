@@ -39,6 +39,7 @@ import {
   Protection_gbv,
   Protection_groupSession,
   Protection_hhs3,
+  Protection_hhs4,
   Protection_ipaTracker,
   Protection_pss,
   Protection_referral,
@@ -56,6 +57,46 @@ import {
   Bn_pam,
 } from '../generated/index.js'
 import {Shelter_modernWomen} from '../generated/Shelter_modernWomen'
+
+const protectionHhs4DisabilityMapper = ({
+  difficulty_hearing,
+  difficulty_remembering,
+  difficulty_seeing,
+  difficulty_usual_language,
+  difficulty_walking,
+  difficulty_washing,
+}: Pick<
+  NonNullable<Protection_hhs4.T['hh_char_hh_det']>[number],
+  | 'difficulty_hearing'
+  | 'difficulty_remembering'
+  | 'difficulty_seeing'
+  | 'difficulty_usual_language'
+  | 'difficulty_walking'
+  | 'difficulty_washing'
+>) =>
+  Object.keys(
+    Object.fromEntries(
+      Object.entries({
+        difficulty_hearing,
+        difficulty_remembering,
+        difficulty_seeing,
+        difficulty_usual_language,
+        difficulty_walking,
+        difficulty_washing,
+      }).filter(([_, value]) => value !== undefined && ['lot', 'cannot_all'].includes(value)),
+    ),
+  ).map((disability) =>
+    match(disability)
+      .cases({
+        difficulty_hearing: Person.WgDisability.Hear,
+        difficulty_remembering: Person.WgDisability.Rem,
+        difficulty_seeing: Person.WgDisability.See,
+        difficulty_usual_language: Person.WgDisability.Comm,
+        difficulty_walking: Person.WgDisability.Walk,
+        difficulty_washing: Person.WgDisability.Care,
+      })
+      .exhaustive(),
+  )
 
 export namespace KoboXmlMapper {
   type ExtractHh<T, K extends keyof T> = T[K] extends any[] | undefined ? NonNullable<T[K]>[0] : never
@@ -847,6 +888,43 @@ export namespace KoboXmlMapper {
                 .filter((_) => !!_) ?? Disability.common(hh),
           }
         })
+        .compact()
+    }
+
+    export const protection_hhs4: PersonsMapper<Protection_hhs4.T> = (row) => {
+      return seq(row.hh_char_hh_det)
+        ?.map(
+          ({
+            hh_det_age,
+            hh_det_gender,
+            difficulty_hearing,
+            difficulty_remembering,
+            difficulty_seeing,
+            difficulty_usual_language,
+            difficulty_walking,
+            difficulty_washing,
+          }) => {
+            return {
+              age: hh_det_age,
+              gender: Gender.common({hh_char_hh_det_gender: hh_det_gender}),
+              displacement: match(row.describes_current_situation)
+                .cases({
+                  displaced: Person.DisplacementStatus.Idp,
+                  not_displace: Person.DisplacementStatus.NonDisplaced,
+                  returnee: Person.DisplacementStatus.Returnee,
+                })
+                .default(undefined),
+              disability: protectionHhs4DisabilityMapper({
+                difficulty_hearing,
+                difficulty_remembering,
+                difficulty_seeing,
+                difficulty_usual_language,
+                difficulty_walking,
+                difficulty_washing,
+              }),
+            }
+          },
+        )
         .compact()
     }
 

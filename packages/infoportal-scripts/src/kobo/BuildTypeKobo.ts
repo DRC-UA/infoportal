@@ -382,6 +382,9 @@ export class BuildKoboType {
           },
         },
       },
+      protection_hhs4: {
+        formId: KoboIndex.byName('protection_hhs4').id,
+      },
       bn_0_mpcaRegNewShort: {
         formId: KoboIndex.byName('bn_0_mpcaRegNewShort').id,
         skipQuestionTyping: ['hromada', 'raion'],
