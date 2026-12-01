@@ -18,6 +18,7 @@ import {
   Protection_gbv,
   Protection_groupSession,
   Protection_hhs3,
+  Protection_hhs4,
   Protection_ipaTracker,
   Protection_pss,
   Protection_referral,
@@ -28,8 +29,6 @@ import {
 
 import {KoboMetaOrigin} from './KoboMetaType.js'
 import {KoboMetaMapper, MetaMapperInsert} from './KoboMetaService.js'
-
-const {Gender} = Person
 
 export class KoboMetaMapperProtection {
   static readonly communityMonitoring: MetaMapperInsert<
@@ -284,6 +283,51 @@ export class KoboMetaMapperProtection {
       personsCount: persons.length,
       project: Array.isArray(projects) ? projects : [projects],
       donor: projects.map((_) => DrcProjectHelper.donorByProject[_]),
+      status: KoboMetaStatus.Committed,
+      lastStatusUpdate: row.date,
+    })
+  }
+
+  static readonly hhs4: MetaMapperInsert<KoboMetaOrigin<Protection_hhs4.T>> = (row) => {
+    const answers = Protection_hhs4.map(row.answers)
+    const persons = KoboXmlMapper.Persons.protection_hhs4(answers)
+
+    if (answers.filled_form_before === 'yes' || answers.present_yourself === 'no') return
+
+    // TODO: add partners!!!
+
+    const project: DrcProject | undefined = match(answers.project)
+      .cases({
+        ukr000457_dmfa: DrcProject['UKR-000457 DMFA'],
+        ukr000459_danida: DrcProject['UKR-000462 ECHO'],
+        ukr000462_echo: DrcProject['UKR-000462 ECHO'],
+        ukr000484_uhf: DrcProject['UKR-000484 UHF'],
+      })
+      .default(undefined)
+
+    return KoboMetaMapper.make({
+      // TODO: if partners, then no office!
+      office: match(answers.office)
+        .cases({
+          brv: DrcOffice.Barvinkove,
+          dnk: DrcOffice.Dnipro,
+          hrk: DrcOffice.Kharkiv,
+          nlv: DrcOffice.Mykolaiv,
+          umy: DrcOffice.Sumy,
+        })
+        .default(undefined),
+      // TODO: if Transition Center, then Transition Center admin levels
+      // (Транзитний центр у селі Волоське,Дніпропетровська область, by Oleksandra Koriak as of 01 Dec 2026)
+      oblast: OblastIndex.byIso(answers.admin1_main_code)?.name!,
+      raion: UaLocation.Raion.findByIso(answers.admin2_main_code!)?.en,
+      hromada: UaLocation.Hromada.findByIso(answers.admin3_main_code!)?.en,
+      settlement: answers.admin4_name_en,
+      sector: DrcSector.GeneralProtection,
+      activity: DrcProgram.ProtectionMonitoring, // or Transition Center Monitoring
+      persons,
+      personsCount: persons.length,
+      project: !!project ? [project] : undefined,
+      donor: !!project ? [DrcProjectHelper.donorByProject[project]] : undefined,
       status: KoboMetaStatus.Committed,
       lastStatusUpdate: row.date,
     })

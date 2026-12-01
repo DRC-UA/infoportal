@@ -53,6 +53,8 @@ export const databaseCustomMapping: Record<any, (_: any) => any> = {
     KoboXmlMapper.Breakdown.addProperty(_, KoboXmlMapper.Persons.protection_ipaTracker),
   [KoboIndex.byName('protection_hhs3').id]: (_) =>
     KoboXmlMapper.Breakdown.addProperty(_, KoboXmlMapper.Persons.protection_hhs3),
+  [KoboIndex.byName('protection_hhs4').id]: (_) =>
+    KoboXmlMapper.Breakdown.addProperty(_, KoboXmlMapper.Persons.protection_hhs4),
   [KoboIndex.byName('protection_pss').id]: (_) =>
     KoboXmlMapper.Breakdown.addProperty(_, KoboXmlMapper.Persons.protection_pss),
   [KoboIndex.byName('shelter_cashForShelter').id]: (_) =>

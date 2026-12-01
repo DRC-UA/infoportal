@@ -36,11 +36,12 @@ export const useCustomHeader = (): undefined | ((_: HeaderParams<any>) => ReactN
       case KoboIndex.byName('protection_gbv').id:
       case KoboIndex.byName('protection_groupSession').id:
       case KoboIndex.byName('protection_hhs3').id:
+      case KoboIndex.byName('protection_hhs4').id:
+      case KoboIndex.byName('protection_ipaTracker').id:
+      case KoboIndex.byName('protection_pss').id:
       case KoboIndex.byName('shelter_cashForShelter').id:
       case KoboIndex.byName('shelter_modern_women').id:
-      case KoboIndex.byName('shelter_nta').id:
-      case KoboIndex.byName('protection_ipaTracker').id:
-      case KoboIndex.byName('protection_pss').id: {
+      case KoboIndex.byName('shelter_nta').id: {
         return (_: HeaderParams<{custom: KoboXmlMapper.Breakdown}>) => {
           return (
             <PopoverWrapper
