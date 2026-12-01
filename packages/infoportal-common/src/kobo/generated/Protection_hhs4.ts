@@ -8,8 +8,14 @@ export namespace Protection_hhs4 {
     date: Date | undefined
     // introduction/type_activity [select_one] Type of activity
     type_activity: undefined | Option<'type_activity'>
-    // introduction/office [select_one] 1.1. Staff to insert their DRC office
+    // introduction/project [select_one] Project
+    project: undefined | Option<'project'>
+    // introduction/drc_staff [select_one] 1.1. Are you a DRC employee?
+    drc_staff: undefined | Option<'filled_form_before'>
+    // introduction/office [select_one] 1.1.1. DRC office
     office: undefined | Option<'office'>
+    // introduction/partner [select_one] 1.1.2. Name of Partner Organization
+    partner: undefined | Option<'partner'>
     // introduction/staff_code [select_one] 1.2. Staff code
     staff_code: undefined | Option<'staff_code'>
     // introduction/type_site [select_one] 1.3. Type of site
@@ -436,6 +442,16 @@ export namespace Protection_hhs4 {
       household: `Household Survey`,
       transit_center: `Transit Center Survey`,
     },
+    project: {
+      ukr000457_dmfa: `DMFA (UKR-000457)`,
+      ukr000459_danida: `DANIDA (UKR-000459)`,
+      ukr000462_echo: `ECHO (UKR-000462)`,
+      ukr000484_uhf: `UHF (UKR-000484)`,
+    },
+    partner: {
+      tenth_april: `Tenth of April`,
+      pomogaem: `Pomogaem`,
+    },
     filled_form_before: {
       yes: `Yes`,
       no: `No`,
@@ -571,6 +587,16 @@ export namespace Protection_hhs4 {
       SLO018: `SLO018`,
       SLO019: `SLO019`,
       SLO020: `SLO020`,
+      TTA1: `TTA1`,
+      TTA2: `TTA2`,
+      TTA3: `TTA3`,
+      TTA4: `TTA4`,
+      TTA5: `TTA5`,
+      TTA6: `TTA6`,
+      TTA7: `TTA7`,
+      POM1: `POM1`,
+      POM2: `POM2`,
+      POM3: `POM3`,
     },
     type_site: {
       urban: `Urban area`,
