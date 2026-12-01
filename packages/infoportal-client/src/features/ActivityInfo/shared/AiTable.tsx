@@ -1,7 +1,8 @@
 import type {FC} from 'react'
 import {seq} from '@axanc/ts-utils'
-import {Badge, Box, Typography} from '@mui/material'
+import {Badge, Box, Icon, Typography} from '@mui/material'
 import {endOfMonth, startOfYear} from 'date-fns'
+import Link from 'next/link'
 
 import {KoboIndex, type IKoboMeta} from 'infoportal-common'
 
@@ -15,12 +16,14 @@ import {
   AiSendBtn,
   AiViewAnswers,
 } from '@/features/ActivityInfo/shared/ActivityInfoActions'
+import {AppFeatureId} from '@/features/appFeatureId'
+import {databaseIndex} from '@/features/Database/databaseIndex'
 import {IpBtn} from '@/shared/Btn'
 import {Datatable} from '@/shared/Datatable/Datatable'
 import {DatatableHeadIconByType} from '@/shared/Datatable/DatatableHead'
-import {DatatableUtils} from '@/shared/Datatable/util/datatableUtils'
 import {useAsync} from '@/shared/hook/useAsync'
 import {PeriodPicker} from '@/shared/PeriodPicker/PeriodPicker'
+import {Txt} from '@/shared/Txt'
 
 import {AiMapper} from './AiMapper'
 import type {AiTableProps} from './types'
@@ -31,7 +34,7 @@ const AiTable: FC<AiTableProps> = ({data, columns, period, setPeriod, showCurren
   const {session} = useSession()
   const {
     api,
-    conf: {uah2usd},
+    conf: {uah2usd, linkToFeature},
   } = useAppSettings()
   const {m} = useI18n()
   const {toastHttpError} = useIpToast()
@@ -135,21 +138,31 @@ const AiTable: FC<AiTableProps> = ({data, columns, period, setPeriod, showCurren
           width: 220,
           type: 'select_one',
           options: () => {
-            return DatatableUtils.buildOptions(
-              seq(data)
-                .flatMap(({data}) => data)
-                .map(({formId}) => formId)
-                .distinct((formId) => formId)
-                .compact()
-                .map((formId) => KoboIndex.searchById(formId)?.translation ?? formId),
-            )
+            return seq(data)
+              .flatMap(({data}) => data)
+              .map(({formId}) => formId)
+              .distinct((formId) => formId)
+              .compact()
+              .map((formId) => ({value: formId, label: KoboIndex.searchById(formId)?.translation ?? formId}))
           },
           render: ({data}) => {
-            const value = data[0].formId
-            const label = KoboIndex.searchById(value)?.translation ?? value
+            const formId = data[0].formId
+            const form = KoboIndex.searchById(formId)
+
             return {
-              value,
-              label,
+              value: form?.id,
+              // option: form?.id,
+              label: (
+                <Link
+                  target="_blank"
+                  href={linkToFeature(AppFeatureId.kobo_database, databaseIndex.siteMap.database.absolute(form?.id))}
+                >
+                  <Txt link>{form?.translation}</Txt>
+                  <Icon fontSize="inherit" color="primary" style={{marginLeft: 2, verticalAlign: 'middle'}}>
+                    open_in_new
+                  </Icon>
+                </Link>
+              ),
             }
           },
         },
