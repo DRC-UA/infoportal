@@ -30,8 +30,6 @@ import {
 import {KoboMetaOrigin} from './KoboMetaType.js'
 import {KoboMetaMapper, MetaMapperInsert} from './KoboMetaService.js'
 
-const {Gender} = Person
-
 export class KoboMetaMapperProtection {
   static readonly communityMonitoring: MetaMapperInsert<
     KoboMetaOrigin<Protection_communityMonitoring.T, ProtectionCommunityMonitoringTags>
@@ -291,14 +289,22 @@ export class KoboMetaMapperProtection {
   }
 
   static readonly hhs4: MetaMapperInsert<KoboMetaOrigin<Protection_hhs4.T>> = (row) => {
-    const answer = Protection_hhs4.map(row.answers)
-    const persons = KoboXmlMapper.Persons.protection_hhs4(answer)
+    const answers = Protection_hhs4.map(row.answers)
+    const persons = KoboXmlMapper.Persons.protection_hhs4(answers)
 
-    if (answer.type_activity !== 'household' || answer.filled_form_before === 'yes' || answer.present_yourself === 'no')
-      return
+    if (answers.filled_form_before === 'yes' || answers.present_yourself === 'no') return
+
+    const project: DrcProject | undefined = match(answers.project)
+      .cases({
+        ukr000457_dmfa: DrcProject['UKR-000457 DMFA'],
+        ukr000459_danida: DrcProject['UKR-000462 ECHO'],
+        ukr000462_echo: DrcProject['UKR-000462 ECHO'],
+        ukr000484_uhf: DrcProject['UKR-000484 UHF'],
+      })
+      .default(undefined)
 
     return KoboMetaMapper.make({
-      office: match(answer.office)
+      office: match(answers.office)
         .cases({
           brv: DrcOffice.Barvinkove,
           dnk: DrcOffice.Dnipro,
@@ -306,17 +312,17 @@ export class KoboMetaMapperProtection {
           nlv: DrcOffice.Mykolaiv,
           umy: DrcOffice.Sumy,
         })
-        .default(() => undefined),
-      oblast: OblastIndex.byIso(answer.admin1_main_code)?.name!,
-      raion: UaLocation.Raion.findByIso(answer.admin2_main_code!)?.en,
-      hromada: UaLocation.Hromada.findByIso(answer.admin3_main_code!)?.en,
-      settlement: answer.admin4_name_en,
+        .default(undefined),
+      oblast: OblastIndex.byIso(answers.admin1_main_code)?.name!,
+      raion: UaLocation.Raion.findByIso(answers.admin2_main_code!)?.en,
+      hromada: UaLocation.Hromada.findByIso(answers.admin3_main_code!)?.en,
+      settlement: answers.admin4_name_en,
       sector: DrcSector.GeneralProtection,
       activity: DrcProgram.ProtectionMonitoring,
       persons,
       personsCount: persons.length,
-      project: [],
-      donor: [],
+      project: !!project ? [project] : undefined,
+      donor: !!project ? [DrcProjectHelper.donorByProject[project]] : undefined,
       status: KoboMetaStatus.Committed,
       lastStatusUpdate: row.date,
     })
