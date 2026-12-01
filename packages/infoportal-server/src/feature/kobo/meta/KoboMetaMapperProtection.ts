@@ -294,6 +294,8 @@ export class KoboMetaMapperProtection {
 
     if (answers.filled_form_before === 'yes' || answers.present_yourself === 'no') return
 
+    // TODO: add partners!!!
+
     const project: DrcProject | undefined = match(answers.project)
       .cases({
         ukr000457_dmfa: DrcProject['UKR-000457 DMFA'],
@@ -304,6 +306,7 @@ export class KoboMetaMapperProtection {
       .default(undefined)
 
     return KoboMetaMapper.make({
+      // TODO: if partners, then no office!
       office: match(answers.office)
         .cases({
           brv: DrcOffice.Barvinkove,
@@ -313,12 +316,14 @@ export class KoboMetaMapperProtection {
           umy: DrcOffice.Sumy,
         })
         .default(undefined),
+      // TODO: if Transition Center, then Transition Center admin levels
+      // (Транзитний центр у селі Волоське,Дніпропетровська область, by Oleksandra Koriak as of 01 Dec 2026)
       oblast: OblastIndex.byIso(answers.admin1_main_code)?.name!,
       raion: UaLocation.Raion.findByIso(answers.admin2_main_code!)?.en,
       hromada: UaLocation.Hromada.findByIso(answers.admin3_main_code!)?.en,
       settlement: answers.admin4_name_en,
       sector: DrcSector.GeneralProtection,
-      activity: DrcProgram.ProtectionMonitoring,
+      activity: DrcProgram.ProtectionMonitoring, // or Transition Center Monitoring
       persons,
       personsCount: persons.length,
       project: !!project ? [project] : undefined,
