@@ -295,7 +295,6 @@ export class KoboMetaMapperProtection {
     if (answers.filled_form_before === 'yes' || answers.present_yourself === 'no') return
 
     // TODO: add partners!!!
-
     const project: DrcProject | undefined = match(answers.project)
       .cases({
         ukr000457_dmfa: DrcProject['UKR-000457 DMFA'],
@@ -303,7 +302,7 @@ export class KoboMetaMapperProtection {
         ukr000462_echo: DrcProject['UKR-000462 ECHO'],
         ukr000484_uhf: DrcProject['UKR-000484 UHF'],
       })
-      .default(undefined)
+      .default(DrcProjectHelper.search(answers.project))
 
     return KoboMetaMapper.make({
       // TODO: if partners, then no office!
@@ -321,7 +320,7 @@ export class KoboMetaMapperProtection {
       oblast: OblastIndex.byIso(answers.admin1_main_code)?.name!,
       raion: UaLocation.Raion.findByIso(answers.admin2_main_code!)?.en,
       hromada: UaLocation.Hromada.findByIso(answers.admin3_main_code!)?.en,
-      settlement: answers.admin4_name_en,
+      settlement: answers.admin4_main_code ?? answers.admin4_main_code_at,
       sector: DrcSector.GeneralProtection,
       activity: DrcProgram.ProtectionMonitoring, // or Transition Center Monitoring
       persons,
