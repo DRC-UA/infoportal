@@ -39,15 +39,15 @@ namespace AiType51aMonitoring {
     'Raion (Admin2)': Opt<'Operation_Location_Admin2'>
     'Hromada (Admin3)': Opt<'Operation_Location_Admin3'>
     /**
-    ⚠️ Typing is omitted due to the large number of choices.
-    ➡️ Directly use label from AiType51a_project_indicator_monitoring_disaggregation.options['Operation_Location_Admin4']
-  */
+      ⚠️ Typing is omitted due to the large number of choices.
+      ➡️ Directly use label from AiType51a_project_indicator_monitoring_disaggregation.options['Operation_Location_Admin4']
+    */
     'Settlement (Admin4)'?: string
     'Collective Site'?: Opt<'Operation_Location_Sites_Collective_Sites'>
     /**
-    ⚠️ Typing is omitted due to the large number of choices.
-    ➡️ Directly use label from AiType51a_project_indicator_monitoring_disaggregation.options['Operation_Location_Sites_Education_Facilities']
-  */
+      ⚠️ Typing is omitted due to the large number of choices.
+      ➡️ Directly use label from AiType51a_project_indicator_monitoring_disaggregation.options['Operation_Location_Sites_Education_Facilities']
+    */
     'Education Facility'?: string
     'Health Facility': Opt<'Operation_Location_Sites_Health_Facilities'>
     'Health Facility (Other)': string
@@ -228,6 +228,7 @@ namespace AiType51aMonitoring {
       '00262': 'cvax6t0mo5jyw3zr',
       '00263': 'cmfh4tvmo5kbuiav',
       '00686': 'cah6jilmo174npl2',
+      '00944': 'c5djxulmpkua08f7',
       '00957': 'cxm9lt9mpp512i82',
       '00959': 'crkpt9jmpp65kjcj',
       '00961': 'cyxnarkmpp6json10',
@@ -236,10 +237,13 @@ namespace AiType51aMonitoring {
       '00965': 'co2g89xmppbn7eb1x',
       '00966': 'cpv8s03mppbuq0523',
       '00967': 'cusksqwmppdx44i28',
+      '00971': 'c90nrucmptm161to',
       '00972': 'cz43gekmptmcixm15',
       '00973': 'cvzvnmzmptnjp4ue',
+      '00974': 'cfymkblmpto5kim6',
       '00975': 'ce421x1mptofcobp',
       '00977': 'ca4kjsampw9b75i2',
+      '00993': 'cpxw36smq53d9jh3',
       '00994': 'c7r93qymq53l1972',
       '00995': 'cq5gy74mq53v9413',
       '00996': 'c7jkxsdmq548mko8',
@@ -252,6 +256,18 @@ namespace AiType51aMonitoring {
       '01124': 'cj801wvmrdot3q56',
       '01125': 'c5ugjmvmrdp2jpdg',
       '01174': 'cieksxumsfwle0z4',
+      '01181': 'c2njc7wmsim20yb8',
+      '01281': 'cruibmemuxqjc4r8',
+      '01282': 'ccz8c1muxqznivd',
+      '01400': 'cvkj1w7mx5znduhh',
+      '01401': 'cgv7uvrmx603balm',
+      '01402': 'ctjv3zcmx60a50pr',
+      '01403': 'c89dfr2mx60gmi4w',
+      '01404': 'cmmdil1mx60uemg11',
+      '01405': 'cnh5sfqmx60xce816',
+      '01406': 'ci6a5hhmx610eqb1b',
+      '01407': 'canlfcpmx614bpv1g',
+      '01414': 'cwb4ij8mx94iwlq5',
     },
     '1.3_Indicators': {
       'CLHEA/CA101/IN1': 'c5pkrm0mnd9bywb7a0',
@@ -702,10 +718,16 @@ namespace AiType51aMonitoring {
       'CLPRO/CA6/IN8': 'c42rvgymo6zs2hu1c',
       'CLPRO/CA6/IN7': 'c79fuxmo6zs2hu1b',
       'CLPRO/CA8/IN3': 'ctuipbqmo701o1v1e',
+      'CLFSL/CA11/IN1': 'cibrv8mmt09btst3nq',
+      'CLFSL/CA10/IN2': 'cw5vogfmulbhsk93r1',
+      'CLFSL/CA12/IN2': 'cbkgt4ymulcp328guz',
+      'CLFSL/CA12/IN1': 'ca5rr3wmulcp328guy',
+      'CLCWG/CA5/IN3': 'c53skammvfc522z3vm',
+      'CLCWG/CA5/IN4': 'c7h1ol2mvfc522z3vn',
+      'CLCWG/CA5/IN5': 'coem8zmmvfc522z3vo',
+      'CLCWG/CA5/IN6': 'csuv83ymvfc522z3vp',
     },
-    '2.1_Partners': {
-      'DRC - Danish Refugee Council': 'cl04mvbmn940pqq32',
-    },
+    '2.1_Partners': {},
     'G2.4C_Global_Clusters_Sectors': {
       GSCREF: 'c1v09rimhc4mnu91x',
       GCLHL: 'c3gybuamf3ycrwni',
@@ -743,6 +765,7 @@ namespace AiType51aMonitoring {
       GCLPR: 'cw5mvbymf3ydv27p',
       GCLSV: 'cxcv62tmf3ye25zs',
       GCLRR: 'cwe1f2zmosqwpr7t',
+      GCLSL: 'c1svh08mumsf10o2',
     },
     '1.2_Logframe_Entities': {
       'CLHEA/CA101': 'cbdf2cqmnd84uvi1l',
@@ -906,6 +929,8 @@ namespace AiType51aMonitoring {
       'CLPRO/CA30': 'c5gmjnfmnf1c7bv1a',
       'CLPRO/CA31': 'c4t4zchmnf1c7bv1b',
       'CLPRO/CA32': 'cpn60tpmnf1c7bv1c',
+      'CLFSL/CA11': 'cexby00mt0977i6120',
+      'CLFSL/CA12': 'cvr72cimuchtxdr3',
     },
     Operation_Time_Periods: {
       clb317omkuup1ew3: 'c5gqsbqmms6rf502i',
@@ -36827,6 +36852,53 @@ namespace AiType51aMonitoring {
       UKRs012141: 'cqhcs8rmrugu61513f',
       UKRs012142: 'cjzwt5amrugu61513g',
       UKRs012146: 'c52dt61mrugub2u13h',
+      UKRs012149: 'csyvrzrmt1n2o6386',
+      UKRs012148: 'c1d3hwgmt1n2xl58a',
+      UKRs012147: 'cywx5brmt1n32x38b',
+      UKRs012153: 'chu9yw3mt1n3hh78c',
+      UKRs012151: 'c5n45jmmt1n4evc8f',
+      UKRs012152: 'ck7w1f1mt1n4evc8g',
+      UKRs012150: 'c3l2dv3mt1n4evd8h',
+      UKRs012154: 'cfsg8o0mukyvcbk2sp',
+      UKRs012155: 'cp8cbo8mukyvcbk2sq',
+      UKRs012159: 'cljw9k5mukyvz832zf',
+      UKRs012160: 'c9to5n5mukyvz832zg',
+      UKRs012158: 'c97wqzwmukyvz842zh',
+      UKRs012163: 'c1ui48xmukywat02zi',
+      UKRs012156: 'ckeyewxmukywat02zj',
+      UKRs012161: 'cr6yf4bmukywat02zk',
+      UKRs012162: 'c7bhi1pmukywat02zl',
+      UKRs012157: 'c4xy14qmukywyl23el',
+      UKRs012186: 'cbbg9k0mvgr52as6fff',
+      UKRs012178: 'cisy3y7mvgr52as6ffg',
+      UKRs012181: 'chn578omvgr52at6ffh',
+      UKRs012180: 'cknfsl3mvgr52at6ffi',
+      UKRs012179: 'cjxe76rmvgr52at6ffj',
+      UKRs012185: 'cbotxqmvgr52at6ffk',
+      UKRs012184: 'crmclc1mvgr52at6ffl',
+      UKRs012183: 'clx74x2mvgr52at6ffm',
+      UKRs012170: 'cfkttc8mvgr52at6ffn',
+      UKRs012172: 'cov9kpomvgr532a6ffo',
+      UKRs012187: 'c556m6kmvgr532b6ffp',
+      UKRs012166: 'c2lt54ymvgr532b6ffq',
+      UKRs012171: 'cj00p25mvgr532b6ffr',
+      UKRs012167: 'c1ow6grmvgr54266ffs',
+      UKRs012173: 'cbbdsh8mvgr54266fft',
+      UKRs012177: 'cntmneamvgr54266ffu',
+      UKRs012165: 'cgq1nzymvgr54266ffv',
+      UKRs012182: 'cnv9af5mvgr54266ffw',
+      UKRs012169: 'cu30snamvgr54266ffx',
+      UKRs012168: 'ccpvhhwmvgr54266ffy',
+      UKRs012174: 'cvbh8vwmvgr54266ffz',
+      UKRs012176: 'cvkwmh1mvgr54pi6fg0',
+      UKRs012175: 'cgrcceumvgr54pj6fg1',
+      UKRs012190: 'ct3689gmwxatbet13kx',
+      UKRs012192: 'cvu6ly6mwxatbeu13ky',
+      UKRs012191: 'cts55blmwxatbeu13kz',
+      UKRs012193: 'cuqmaxhmwxatbeu13l0',
+      UKRs012189: 'cc163igmwxatbev13l1',
+      UKRs012164: 'ci71n95mwxatbz413l2',
+      UKRs012188: 'cc4nt3gmwxatcf313l3',
     },
     Operation_Location_Sites_Education_Facilities: {
       '7': 'cfk0z0gmnsoe6ys1eic',
@@ -77312,6 +77384,8 @@ namespace AiType51aMonitoring {
       '10003': 'cdud6kzmrdl9ej0c',
       '10005': 'c7y89s0mrespbhz8',
       '10006': 'crxqi5vmresqy2gc',
+      '10007': 'ces49bfmsnei6tl4',
+      '10008': 'cai3p2bmvqg380i4',
     },
     Operation_Location_Sites_Transit_Centres: {
       UKRs003922: 'ckakoxmnac06nz3w',
@@ -77324,6 +77398,7 @@ namespace AiType51aMonitoring {
       UKRs004016: 'cjr9z9tmnac06o043',
       UKRs010189: 'cg5xsgimnac06o044',
       UKRs011456: 'cqqv0r3mqakqqan89h',
+      UKRs012194: 'cd4wggemwxatzy213lc',
     },
     Operation_Site_Types_Health: {
       IDP: 'cs0qacpmn7yp20tar',
