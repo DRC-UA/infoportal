@@ -96,27 +96,26 @@ const useIndividualAidData = () => {
   )
 
   const dataFiltered = useMemo(() => {
-    return DataFilter.filterData(data, filterShape, optionFilter)
-      .map(({number_case, ...record}) => {
-        const prioritizedAid = pickPrioritizedAid(number_case).aid
-        // let's ignore lower priority cases:
-        return {
-          ...record,
-          number_case: prioritizedAid ? [prioritizedAid] : undefined,
-        }
-      })
-      .filter(({number_case}) => {
-        return (
-          PeriodHelper.isDateIn(casePeriod, number_case?.[0]?.date_case) &&
-          PeriodHelper.isDateIn(
-            caseClosurePeriod,
-            number_case?.[0]?.date_case_closure ??
-              (number_case?.[0]?.beneficiary_application_type?.includes('counselling')
-                ? number_case?.[0]?.date_case
-                : undefined),
-          )
+    const onlyPrioritizedCases = data.map(({number_case, ...record}) => {
+      const prioritizedAid = pickPrioritizedAid(number_case).aid
+      // let's ignore lower priority cases:
+      return {
+        ...record,
+        number_case: prioritizedAid ? [prioritizedAid] : undefined,
+      }
+    })
+    return DataFilter.filterData(onlyPrioritizedCases, filterShape, optionFilter).filter(({number_case}) => {
+      return (
+        PeriodHelper.isDateIn(casePeriod, number_case?.[0]?.date_case) &&
+        PeriodHelper.isDateIn(
+          caseClosurePeriod,
+          number_case?.[0]?.date_case_closure ??
+            (number_case?.[0]?.beneficiary_application_type?.includes('counselling')
+              ? number_case?.[0]?.date_case
+              : undefined),
         )
-      })
+      )
+    })
   }, [data, filterShape, optionFilter, casePeriod, caseClosurePeriod])
 
   return {
