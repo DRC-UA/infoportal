@@ -727,7 +727,9 @@ namespace AiType51aMonitoring {
       'CLCWG/CA5/IN5': 'coem8zmmvfc522z3vo',
       'CLCWG/CA5/IN6': 'csuv83ymvfc522z3vp',
     },
-    '2.1_Partners': {},
+    '2.1_Partners': {
+      'DRC - Danish Refugee Council': 'cl04mvbmn940pqq32',
+    },
     'G2.4C_Global_Clusters_Sectors': {
       GSCREF: 'c1v09rimhc4mnu91x',
       GCLHL: 'c3gybuamf3ycrwni',
