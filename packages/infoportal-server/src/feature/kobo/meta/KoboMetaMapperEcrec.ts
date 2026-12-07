@@ -44,7 +44,7 @@ export class KoboMetaMapperEcrec {
     const answer = Ecrec_cashRegistration.map(row.answers)
     const persons = KoboXmlMapper.Persons.ecrec_cashRegistration(answer)
     const oblast = KoboXmlMapper.Location.mapOblast(answer.ben_det_oblast!)
-    const project = DrcProjectHelper.search(Ecrec_cashRegistration.options.back_donor[answer.back_donor!])
+    const project = DrcProjectHelper.search(answer.back_donor!)
     const activities = KoboEcrec_cashRegistration.getProgram(answer)
 
     return activities.map((activity) => {
@@ -356,8 +356,10 @@ export class KoboMetaMapperEcrec {
         ukr000350_sida: DrcProject['UKR-000350 SIDA'],
         ukr000386_pooled_funds: DrcProject['UKR-000386 Pooled Funds'],
         ukr000388_bha: DrcProject['UKR-000388 BHA'],
+        ukr000457_dmfa: DrcProject['UKR-000457 DMFA'],
+        ukr000459_danida: DrcProject['UKR-000459 DANIDA'],
       })
-      .default(undefined)
+      .default(DrcProjectHelper.search(Ecrec_vet_bha388.options.alter_donor[answer.alter_donor!] ?? answer.alter_donor))
 
     return KoboMetaMapper.make({
       enumerator: Ecrec_vet_bha388.options.back_enum_extra[answer.back_enum!],
@@ -422,7 +424,15 @@ export class KoboMetaMapperEcrec {
     const answer = Ecrec_msmeGrantReg.map(row.answers)
     const persons = KoboXmlMapper.Persons.ecrec_msmeGrantReg(answer)
     const oblast = KoboXmlMapper.Location.mapOblast(answer.oblast!)
-    const project = DrcProject['UKR-000388 BHA']
+    const project = match(answer.back_donor)
+      .cases({
+        ukr000350_sida: DrcProject['UKR-000350 SIDA'],
+        ukr000388_bha: DrcProject['UKR-000388 BHA'],
+        ukr000424_dutch_mfa: DrcProject['UKR-000424 Dutch MFA'],
+        ukr000426_sdc: DrcProject['UKR-000426 SDC'],
+        ukr000457_dmfa: DrcProject['UKR-000457 DMFA'],
+      })
+      .default(DrcProjectHelper.search(answer.back_donor))
 
     return KoboMetaMapper.make({
       // enumerator: Ecrec_msmeGrantReg.options.[answer.back_enum!],
