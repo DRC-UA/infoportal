@@ -30,6 +30,8 @@ export namespace Meal_visitMonitoring {
     visit_type: undefined | Option<'visit_type'>
     // md/visit_type_specify [text] Please specify
     visit_type_specify: string | undefined
+    // md/partner_name [text] Partner Name
+    partner_name: string | undefined
     // md/visit_number [text] Number of Field Visits Conducted
     visit_number: string | undefined
     // pa/mdt [select_multiple] What sector(s) were covered in the field visit?
@@ -2167,7 +2169,9 @@ export namespace Meal_visitMonitoring {
       oleksii_reshetnikov: `Oleksii Reshetnikov`,
       olena_likar: `Olena Likar`,
       mykyta_kovalenko: `Mykyta Kovalenko`,
+      liliia_liashenko: `Liliia Liashenko`,
       artem_koniev: `Artem Koniev`,
+      olena_fesenko: `Olena Fesenko`,
       svitlana_shershnieva: `Svitlana Shershnieva`,
       liliia_antonova: `Liliia Antonova`,
       liubov_yefremova: `Liubov Yefremova`,
@@ -2178,6 +2182,7 @@ export namespace Meal_visitMonitoring {
       olesia_hunko: `Olesia Hunko`,
       daria_lishchuk: `Daria Lishchuk`,
       alona_serebrianska: `Alona Serebrianska`,
+      marcello_machi: `Marcello Machi`,
       isabel_pearson: `Isabel Mary Pearson`,
       other: `Other`,
     },
@@ -2255,6 +2260,10 @@ export namespace Meal_visitMonitoring {
       ukr000459_danida: `UKR-000459 DANIDA`,
       ukr000461_uhf: `UKR-000461 UHF`,
       ukr000462_echo: `UKR-000462 ECHO`,
+      ukr000464_villum: `UKR-000464 Villum Fundation`,
+      ukr000467_norad: `UKR-000467 NORAD`,
+      ukr000475_uhf: `UKR-000475 UHF`,
+      ukr000484_uhf: `UKR-000484 UHF`,
     },
     mdt: {
       basic: `Basic Needs`,
@@ -2275,6 +2284,7 @@ export namespace Meal_visitMonitoring {
       monitoring: `Monitoring visit: conducting interviews/case stories`,
       handover: `Handover or Activity completion visit`,
       meeting: `Meeting with community, authorities, mobilizers etc.`,
+      partner_monitoring_visit: `Partner monitoring visit`,
       other: `Other: [Specify]`,
     },
     pan: {
@@ -2307,9 +2317,12 @@ export namespace Meal_visitMonitoring {
       restoration_agricultural_market: `Monitoring Restoration, creation or reconstruction of agricultural market`,
     },
     pas: {
+      nta: `Monitoring House/ apartment repair (Non-Technical visit)`,
       har: `Monitoring House/ apartment repair (mid-term assessment of the repair work)`,
       harm: `Monitoring House/ apartment repair (Handover completion visit)`,
-      nta: `Monitoring House/ apartment repair (Non-Technical visit)`,
+      cs_nta: `Monitoring Common spaces (Non-Technical visit)`,
+      cs_mid: `Monitoring Common spaces (mid-term assessment of the repair work)`,
+      cs_handover: `Monitoring Common spaces (Handover completion visit)`,
       ipb: `Monitoring Institution/ public building repair (mid-term assessment of the repair work)`,
       ipbm: `Monitoring Institution/ public building repair (Handover completion visit)`,
       cfr: `Monitoring Cash for Repair (cash for building repair registration)`,
@@ -2324,9 +2337,10 @@ export namespace Meal_visitMonitoring {
       pss: `Monitoring GBV PSS (group and individual)`,
       pss_s: `Monitoring PSS (group and individual)`,
       pss_pfa: `Monitoring PSS (PFA)`,
+      community_dialogue: `Monitoring PSS (Community Dialogue)`,
       gbv_kit: `Monitoring GBV Dignity Kit Distribution`,
       obse: `Observation`,
-      cbp: `Community based Protection`,
+      cbp: `Monitoring CBP interventions`,
       cases_protection: `Monitoring GBV case management`,
       awareness_protection: `Monitoring GBV Awareness Raising`,
       gbv_training: `Monitoring GBV Training`,
@@ -2337,6 +2351,7 @@ export namespace Meal_visitMonitoring {
       advocacy_protection: `Monitoring Advocacy Events`,
       referral_training: `Monitoring Referrals training`,
       opds: `Monitoring OPDs support`,
+      kit_distribution: `Monitoring Kit Distribution`,
     },
     pao: {
       eose: `Monitoring EORE session / ToT`,
