@@ -7,8 +7,6 @@ const __dirname = dirname(__filename)
 /** @type {import('next').NextConfig} */
 export default {
   outputFileTracingRoot: join(__dirname, '../../'),
-  externalDir: true,
-  swcMinify: true,
   productionBrowserSourceMaps: true,
   reactStrictMode: true,
   staticPageGenerationTimeout: 200,
@@ -23,9 +21,6 @@ export default {
   },
   experimental: {
     optimizePackageImports: ['@mui/material', '@mui/icons-material', '@mui/x-date-pickers-pro'],
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   transpilePackages: [
     '@mui/material',
