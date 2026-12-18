@@ -1,14 +1,16 @@
+import type {ReactNode} from 'react'
 import {alpha, Box, Icon, Tooltip, useTheme} from '@mui/material'
-import React, {ReactNode} from 'react'
-import {Txt} from '@/shared/Txt'
+
+import {toPercent} from 'infoportal-common'
+
+import {useI18n} from '@/core/i18n'
+import {previousPeriodDeltaDays} from '@/features/Safety/IncidentsDashboard/useSafetyIncidentData'
 import {ChartPie} from '@/shared/charts/ChartPie'
+import {LightTooltip, TooltipRow} from '@/shared/LightTooltip'
+import {Txt} from '@/shared/Txt'
+
 import {SlidePanelTitle} from '../PdfLayout/PdfSlide'
 import {PanelProps} from '../Panel/Panel'
-import {useI18n} from '@/core/i18n'
-import {LightTooltip, TooltipRow} from '@/shared/LightTooltip'
-import {toPercent} from 'infoportal-common'
-import {previousPeriodDeltaDays} from '@/features/Safety/IncidentsDashboard/useSafetyIncidentData'
-import {flexShrink} from '@mui/system'
 
 export interface ChartPieIndicatorProps extends Omit<PanelProps, 'title'> {
   fractionDigits?: number
@@ -42,10 +44,10 @@ export const ChartPieWidget = ({
   fractionDigits = 0,
   sx,
   color,
-  ...props
 }: ChartPieIndicatorProps) => {
   const {m, formatLargeNumber} = useI18n()
   const fontSize = dense ? '1.6em' : '1.7em'
+
   return (
     <LightTooltip
       title={
@@ -114,7 +116,6 @@ export const ChartPieWidget = ({
               <Txt color="disabled" sx={{ml: 0.5, fontWeight: '400'}}>
                 <span style={{fontWeight: '400', fontSize}}>&nbsp;{formatLargeNumber(value)}</span>
                 {!!showBase && <span style={{fontWeight: '400', fontSize: '1.2em'}}>/{formatLargeNumber(base)}</span>}
-                {/*<Txt color="disabled" sx={{fontSize: '1.4em', fontWeight: 'lighter'}}>)</Txt>*/}
               </Txt>
             )}
           </Box>

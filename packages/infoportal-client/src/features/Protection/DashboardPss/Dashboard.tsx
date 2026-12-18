@@ -60,7 +60,11 @@ const PssDashboardWithContext: FC = () => {
   const clearFilters = () => {
     ;[filters.setFilters, filters.setSessionPeriod].forEach((callback) => callback({}))
   }
-  const {improvements, individuals, individualsByProject} = useStats({
+  const {
+    improvements,
+    individuals,
+    individualsByProject: _stashIndividualsTemporarily,
+  } = useStats({
     filteredData: data?.flatFiltered,
     rawData: data?.flat,
     period: filters.sessionPeriod,

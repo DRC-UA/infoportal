@@ -30,14 +30,14 @@ export namespace Protection_pss {
     activity: undefined | Option<'activity'>
     // gi/activity_other [text] If "Other", please specify
     activity_other: string | undefined
-    // gi/activity_other_001 [select_one] What is this session?
-    activity_other_001: undefined | Option<'activity_other_001'>
     // gi/topic_session [select_one] Topic of Session
     topic_session: undefined | Option<'topic_session'>
     // gi/topic_session_other [text] If "Other", please specify
     topic_session_other: string | undefined
     // gi/cycle_code [text] Group code
     cycle_code: string | undefined
+    // gi/activity_other_001 [select_one] What is this session?
+    activity_other_001: undefined | Option<'activity_other_001'>
     // gi/new_ben [select_one] Are they new beneficiaries?
     new_ben: undefined | Option<'new_ben'>
     // gi/new_ben_no [integer] Session number
@@ -50,6 +50,12 @@ export namespace Protection_pss {
     group_relevant_issues: undefined | Option<'group_relevant_issues'>[]
     // gi/group_relevant_issues_other [text] If "Other", please specify
     group_relevant_issues_other: string | undefined
+    // gi/brief_description [text] Brief description of the event
+    brief_description: string | undefined
+    // gi/duration_stay_location [text] Approximate duration of stay at the location
+    duration_stay_location: string | undefined
+    // gi/time_elapsed_incident [text] How much time elapsed between the incident and the DRC team's arrival at the location
+    time_elapsed_incident: string | undefined
     // gi/numb_part [integer] Number of participants
     numb_part: number | undefined
     // gi/participant_code [text] Participant code
@@ -59,6 +65,7 @@ export namespace Protection_pss {
     hh_char_hh_det:
       | {
           code_beneficiary: string | undefined
+          code_ben_criss: string | undefined | undefined
           hh_char_hh_name: string | undefined | undefined
           hh_char_hh_new_ben: undefined | Option<'complete_testing'> | undefined
           hh_char_hh_det_gender: undefined | Option<'hh_char_hh_det_gender'> | undefined
@@ -72,6 +79,11 @@ export namespace Protection_pss {
           hh_char_hh_different_perspective: undefined | Option<'hh_char_hh_influence_understanding'> | undefined
           hh_char_hh_influence_understanding: undefined | Option<'hh_char_hh_influence_understanding'> | undefined
           hh_char_hh_comments: string | undefined | undefined
+          cpss_how_identified: undefined | Option<'cpss_how_identified'> | undefined
+          cpss_how_identified_other: string | undefined | undefined
+          cpss_presenting_concern: undefined | Option<'cpss_presenting_concern'> | undefined
+          cpss_presenting_concern_other: string | undefined | undefined
+          cpss_duration: undefined | Option<'cpss_duration'> | undefined
           calc_session_comp: string | undefined
         }[]
       | undefined
@@ -173,6 +185,10 @@ export namespace Protection_pss {
     complete_testing: undefined | Option<'complete_testing'>
     // type_testing [select_multiple] What type of test was completed?
     type_testing: undefined | Option<'type_testing'>[]
+    // pre_test/forms_complete_pre [select_multiple] Which forms to complete?
+    forms_complete_pre: undefined | Option<'forms_complete_post'>[]
+    // pre_test/self_assessment_pre [integer] Self-assessment of emotional state
+    self_assessment_pre: number | undefined
     // pre_test/not_psychological_distress_pre [note] **Psychological distress**
     not_psychological_distress_pre: string
     // pre_test/feel_sad_pre [select_one] 1. I feel sad
@@ -249,6 +265,10 @@ export namespace Protection_pss {
     feeling_refreshed_pre: undefined | Option<'interesting_things_post'>
     // pre_test/interesting_things_pre [select_one] 5. I felt that my daily life was filled with interesting things
     interesting_things_pre: undefined | Option<'interesting_things_post'>
+    // post_test/forms_complete_post [select_multiple] Which forms to complete?
+    forms_complete_post: undefined | Option<'forms_complete_post'>[]
+    // post_test/self_assessment_post [integer] Self-assessment of emotional state
+    self_assessment_post: number | undefined
     // post_test/not_psychological_distress_post [note] **Psychological distress**
     not_psychological_distress_post: string
     // post_test/feel_sad_post [select_one] 1. I feel sad
@@ -499,6 +519,8 @@ export namespace Protection_pss {
     cal_total_who_post: string
     // total_changes [note] CHANGES
     total_changes: string
+    // cal_total_self_assessment [calculate] Self-assessment of emotional state)
+    cal_total_self_assessment: string
     // cal_total_psychological_distress_changes [calculate] Psychological distress
     cal_total_psychological_distress_changes: string
     // cal_total_psycosocial_coping_changes [calculate] Psycosocial Coping
@@ -508,12 +530,13 @@ export namespace Protection_pss {
   }
   export const options = {
     staff_to_insert_their_DRC_office: {
-      chernihiv: `Chernihiv`,
       dnipro: `Dnipro`,
       kharkiv: `Kharkiv`,
-      lviv: `Lviv`,
       mykolaiv: `Mykolaiv`,
       sumy: `Sumy`,
+      barvinkove: `Barvinkove`,
+      chernihiv: `Chernihiv`,
+      lviv: `Lviv`,
       slovyansk: `Slovyansk`,
     },
     staff_code_001: {
@@ -580,6 +603,7 @@ export namespace Protection_pss {
       HRK015: `HRK015`,
       HRK020: `HRK020`,
       HRK021: `HRK021`,
+      HRK023: `HRK023`,
       DNK001: `DNK001`,
       DNK002: `DNK002`,
       DNK003: `DNK003`,
@@ -660,6 +684,14 @@ export namespace Protection_pss {
       SLO008: `SLO008`,
     },
     project: {
+      ukr000424_dmfa: `UKR-000424 DMFA`,
+      ukr000426_sdc: `UKR-000426 SDC`,
+      ukr000457_dmfa: `UKR-000457 DMFA`,
+      ukr000461_uhf: `UKR-000461 UHF`,
+      ukr000462_echo: `UKR-000462 ECHO`,
+      ukr000467_norad: `UKR-000467 Norad`,
+      ukr000475_uhf: `UKR-000475 UHF`,
+      ukr000484_uhf: `UKR-000484 UHF`,
       ukr000284_bha: `UKR-000284 BHA`,
       ukr000309_okf: `UKR-000309 OKF`,
       ukr000314_uhf4: `UKR-000314 UHF IV`,
@@ -673,13 +705,6 @@ export namespace Protection_pss {
       ukr000388_bha3: `UKR-000388 BHA`,
       ukr000397_gffo: `UKR-000397 GFFO`,
       ukr000423_echo4: `UKR-000423 ECHO`,
-      ukr000424_dmfa: `UKR-000424 DMFA`,
-      ukr000426_sdc: `UKR-000426 SDC`,
-      ukr000457_dmfa: `UKR-000457 DMFA`,
-      ukr000461_uhf: `UKR-000461 UHF`,
-      ukr000462_echo: `UKR-000462 ECHO`,
-      ukr000467_norad: `UKR-000467 Norad`,
-      ukr000475_uhf: `UKR-000475 UHF`,
     },
     location: {
       logow: `Governmental collective site`,
@@ -710,6 +735,8 @@ export namespace Protection_pss {
       p2p: `Peer to peer training`,
       community_dialogues_session: `Community Dialogues Session`,
       let: `PSS layer 2 recreational activity`,
+      crisis_pss: `Crisis Psychosocial support`,
+      cos_sessions: `CoS Follow-up sessions`,
       other: `Other`,
     },
     topic_session: {
@@ -742,6 +769,8 @@ export namespace Protection_pss {
       long: `Long (8 sessions)`,
     },
     activity_other_001: {
+      '3m_acos': `3 month after CoS`,
+      '6m_acos': `6 month after CoS`,
       fise: `First session`,
       fose: `Follow session`,
       bofi: `Both first session and follow session`,
@@ -903,6 +932,33 @@ export namespace Protection_pss {
       religious_group: `Religious groups`,
       other: `Other`,
     },
+    forms_complete_post: {
+      self_assessment: `Self-assessment of emotional state`,
+      psychological_distress: `Psychological distress`,
+      psycosocial_coping: `Psycosocial Coping`,
+      who5: `WHO 5`,
+    },
+    cpss_how_identified: {
+      referred_protection_team: `Referred by protection team`,
+      identified_psychologist: `Identified by psychologist`,
+      self_referred: `Self-referred`,
+      other: `Other`,
+    },
+    cpss_presenting_concern: {
+      acute_stress_reaction: `Acute stress reaction`,
+      panic: `Panic, severe anxiety`,
+      grief: `Grief, loss`,
+      shock: `Shock, disorientation`,
+      physical_stress: `Physical stress reactions`,
+      concern_relatives: `Concern for relatives`,
+      other: `Other`,
+    },
+    cpss_duration: {
+      less_15min: `< 15 min`,
+      '15_30min': `15–30 min`,
+      '30_45min': `30–45 min`,
+      more_45min: `> 45 min`,
+    },
     ben_det_oblast: {
       cherkaska: `Cherkaska`,
       chernihivska: `Chernihivska`,
@@ -979,5 +1035,9 @@ export namespace Protection_pss {
       date_session8: _.date_session8 ? new Date(_.date_session8) : undefined,
       date_closure: _.date_closure ? new Date(_.date_closure) : undefined,
       type_testing: _.type_testing?.split(' '),
+      forms_complete_pre: _.forms_complete_pre?.split(' '),
+      self_assessment_pre: _.self_assessment_pre ? +_.self_assessment_pre : undefined,
+      forms_complete_post: _.forms_complete_post?.split(' '),
+      self_assessment_post: _.self_assessment_post ? +_.self_assessment_post : undefined,
     }) as T
 }

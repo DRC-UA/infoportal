@@ -1,8 +1,8 @@
 import type {Seq} from '@axanc/ts-utils'
 
-import {groupBy, Protection_pss, Person} from 'infoportal-common'
+import {Protection_pss} from 'infoportal-common'
 
-import type {ProtectionPssWithPersons, ProtectionPssWithPersonsFlat} from './types'
+import type {ProtectionPssWithPersons} from './types'
 
 const prePostSummaryBuilder = (
   data?: Seq<ProtectionPssWithPersons>,
@@ -13,6 +13,34 @@ const prePostSummaryBuilder = (
 
   const totals = data
     .filter(({type_testing}) => type_testing?.length === 2) // includes both 'pre' and 'post'
+    .filter(
+      ({
+        cal_total_psychological_distress_pre,
+        cal_total_psychological_distress_post,
+        cal_total_psychological_distress_changes,
+
+        cal_total_psycosocial_coping_pre,
+        cal_total_psycosocial_coping_post,
+        cal_total_psycosocial_coping_changes,
+
+        cal_total_who_pre,
+        cal_total_who_post,
+        cal_total_who_changes,
+      }) =>
+        [
+          cal_total_psychological_distress_pre,
+          cal_total_psychological_distress_post,
+          cal_total_psychological_distress_changes,
+
+          cal_total_psycosocial_coping_pre,
+          cal_total_psycosocial_coping_post,
+          cal_total_psycosocial_coping_changes,
+
+          cal_total_who_pre,
+          cal_total_who_post,
+          cal_total_who_changes,
+        ].every((figure) => figure !== undefined),
+    )
     .reduce(
       (
         accum,

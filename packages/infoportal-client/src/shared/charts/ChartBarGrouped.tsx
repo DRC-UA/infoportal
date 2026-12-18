@@ -95,8 +95,9 @@ export const ChartBarVerticalGrouped = ({
             </>
           )}
           <Tooltip
-            content={({active, payload, ...rest}) => {
+            content={({active, payload}) => {
               if (!active || !payload?.length) return null
+
               return (
                 <Box
                   sx={{

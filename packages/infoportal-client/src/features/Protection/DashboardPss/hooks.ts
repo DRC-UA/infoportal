@@ -491,7 +491,7 @@ const useResilienceStats = (data: Seq<ProtectionPssWithPersonsFlat> = seq([])) =
 
     const avgPre = calcAvgFigures(pre)
     const avgPost = calcAvgFigures(post)
-
+    // console.log(avgPre, avgPost)
     return {
       socialSupport: {
         pre: avgPre.socialSupport,
@@ -531,15 +531,19 @@ const calcAvgFigures = (
 ) => {
   return Object.fromEntries(
     Object.entries(
-      array.reduce(
-        (accumulator, current) => ({
-          socialSupport: accumulator.socialSupport + current.socialSupport,
-          senseMeaning: accumulator.senseMeaning + current.senseMeaning,
-          senseAgency: accumulator.senseAgency + current.senseAgency,
-          senseHope: accumulator.senseHope + current.senseHope,
-        }),
-        {socialSupport: 0, senseMeaning: 0, senseAgency: 0, senseHope: 0},
-      ),
+      array
+        .filter(({socialSupport, senseMeaning, senseAgency, senseHope}) =>
+          [socialSupport, senseMeaning, senseAgency, senseHope].some((figure) => !Number.isNaN(figure)),
+        )
+        .reduce(
+          (accumulator, current) => ({
+            socialSupport: accumulator.socialSupport + current.socialSupport,
+            senseMeaning: accumulator.senseMeaning + current.senseMeaning,
+            senseAgency: accumulator.senseAgency + current.senseAgency,
+            senseHope: accumulator.senseHope + current.senseHope,
+          }),
+          {socialSupport: 0, senseMeaning: 0, senseAgency: 0, senseHope: 0},
+        ),
     ).map(([key, value]) => [key, value / array.length]),
   )
 }
