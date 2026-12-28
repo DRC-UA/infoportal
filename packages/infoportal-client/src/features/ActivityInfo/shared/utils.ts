@@ -580,10 +580,12 @@ const pickIndicatorByProgram = ({
     .default(undefined)
 }
 
-const activityReportMaker = <
-  T extends Partial<Bundle['activity']>,
-  P extends Seq<Partial<IKoboMeta> & Person.Details & {amount?: number}>,
->({
+type ActivityPerson = Partial<IKoboMeta> &
+  Person.Details & {
+    payment?: number
+  }
+
+const activityReportMaker = <T extends Partial<Bundle['activity']>>({
   activity,
   data,
   recordId,
@@ -593,9 +595,9 @@ const activityReportMaker = <
   currencyRate = 0,
 }: {
   activity: T
-  data: P
+  data: Seq<ActivityPerson>
   recordId: string
-  activityLabelMaker: (activity: T, data: P) => T
+  activityLabelMaker: (activity: T, data: Seq<ActivityPerson>) => T
   requestBodyBuilder: (activity: T, recordId: string) => ActivityInfoRequest
   disabilities?: boolean
   currencyRate?: number
@@ -609,7 +611,12 @@ const activityReportMaker = <
       ...activity,
       Disability: 'DSB',
       ...(activity['USD Amount (Manual)'] && {
-        'USD Amount (Manual)': seq(recordsWithDisabilities.map(({amount}) => amount ?? 0)).sum() * currencyRate,
+        'USD Amount (Manual)': Number(
+          (
+            recordsWithDisabilities.map(({payment}) => payment!).reduce((total, current) => total + current, 0) *
+            currencyRate
+          ).toFixed(2),
+        ),
       }),
       ...(activity['Reached/Delivered - Total incl. Repeated (Manual)'] && {
         'Reached/Delivered - Total incl. Repeated (Manual)': recordsWithDisabilities.length,
@@ -622,7 +629,7 @@ const activityReportMaker = <
     const requestBodyForDsb = requestBodyBuilder(activityForDsb, recordIdForDsb)
 
     return {
-      activity: activityLabelMaker(activityForDsb, data),
+      activity: activityLabelMaker(activityForDsb, recordsWithDisabilities),
       data: recordsWithDisabilities,
       recordId: recordIdForDsb,
       requestBody: requestBodyForDsb,

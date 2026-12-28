@@ -165,22 +165,13 @@ const cashMapperMaker =
             ...(areThereDisabilities
               ? [
                   activityReportMaker({
-                    activity: {
-                      ...activity,
-                      'USD Amount (Manual)': Number(
-                        (
-                          records
-                            .filter(({disability}) => disability && Boolean(disability[0]))
-                            .map(({payment}) => payment)
-                            .reduce((total, current) => total + current, 0) * uah2usd(period)
-                        ).toFixed(2),
-                      ),
-                    },
+                    activity,
                     data: records,
                     recordId,
                     activityLabelMaker: labelActivities,
                     requestBodyBuilder: buildRequest,
                     disabilities: true,
+                    currencyRate: uah2usd(period),
                   }),
                 ]
               : []),
