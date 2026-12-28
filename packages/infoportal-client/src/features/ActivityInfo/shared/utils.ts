@@ -364,6 +364,7 @@ const labelActivities = (
       match(key)
         .cases({
           Project: [key, aiProjectCode2Name(value as string)],
+          Donor: [key, value ?? `${ALERT} ${value}`],
           'Age & Sex': [
             key,
             value !== undefined
@@ -648,11 +649,15 @@ const activityReportMaker = <
   }
 }
 
+const pickDonorByProject = (project: DrcProject) =>
+  match(project)
+    .cases<AiType51aMonitoring.Type['Donor']>({
+      [DrcProject['UKR-000423 ECHO']]:
+        "DG ECHO - European Commission's Humanitarian Aid and Civil Protection Department",
+    })
+    .default(undefined)
+
 export {
-  labelActivities,
-  pickIndicatorByProgram,
-  sharedActivityProps,
-  sp1Oblasts,
   activityReportMaker,
   ageSexGroup2AiCodeMapper,
   ageSexReference,
@@ -662,9 +667,14 @@ export {
   buildVaRequest,
   buildProtectionRequest,
   drc2AiProjectCode,
+  labelActivities,
   meta2AiAgeGenderGroups,
   paymentFrequency2AiCodeMapper,
   paymentKey2AiCodeMapper,
   periodIdReference,
   periodMapper,
+  pickDonorByProject,
+  pickIndicatorByProgram,
+  sharedActivityProps,
+  sp1Oblasts,
 }
