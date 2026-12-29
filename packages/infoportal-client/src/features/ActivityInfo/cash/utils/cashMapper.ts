@@ -141,6 +141,7 @@ const cashMapperMaker =
             'Population Group': aiPopulationGroupCode[displacement as 'Idp' | 'NonDisplaced'],
             'Age & Sex': ageSexGroup2AiCodeMapper(ageGender),
             'Payment Frequency': paymentFrequency2AiCodeMapper('Lump sum - ONE'),
+            'Cash: Delivery': 'c48g7j9mn7tirdcb' as keyof AiType51aMonitoring.Type['Cash: Delivery'],
             Disability: undefined,
             'Reached/Delivered - Total incl. Repeated (Manual)': records.length,
             'Reached/Delivered - New Non-repeated (Manual)': records.length,

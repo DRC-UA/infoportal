@@ -1,4 +1,4 @@
-import {match, seq, type Seq} from '@axanc/ts-utils'
+import {match, type Seq} from '@axanc/ts-utils'
 import {UaLocation} from 'ua-location'
 
 import {
@@ -664,6 +664,13 @@ const pickDonorByProject = (project: DrcProject) =>
     })
     .default(undefined)
 
+const pickCashDelivery = (delivery: string) =>
+  match(delivery)
+    .cases({
+      'bank-transfer': 'Bank transfer - to account - BT_ACC',
+    })
+    .default(undefined)
+
 export {
   activityReportMaker,
   ageSexGroup2AiCodeMapper,
@@ -680,6 +687,7 @@ export {
   paymentKey2AiCodeMapper,
   periodIdReference,
   periodMapper,
+  pickCashDelivery,
   pickDonorByProject,
   pickIndicatorByProgram,
   sharedActivityProps,

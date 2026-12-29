@@ -19,6 +19,7 @@ export {
   paymentKey2AiCodeMapper,
   periodIdReference,
   periodMapper,
+  pickCashDelivery,
   pickDonorByProject,
   pickIndicatorByProgram,
   sharedActivityProps,
